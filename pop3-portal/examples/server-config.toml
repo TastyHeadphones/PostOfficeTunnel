@@ -1,0 +1,10 @@
+listen_addr = "0.0.0.0:1100"
+cert_path = "./cert.pem"
+key_path = "./key.pem"
+auth_token = "change-me"
+
+allow_cidrs = ["127.0.0.1/32"]
+deny_cidrs = []
+
+allow_ports = [{ start = 80, end = 80 }, { start = 443, end = 443 }]
+deny_ports = []

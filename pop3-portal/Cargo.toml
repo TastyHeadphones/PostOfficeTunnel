@@ -1,0 +1,38 @@
+[package]
+name = "pop3-portal"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "pop3_portal"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pop3-portal-server"
+path = "src/bin/pop3-portal-server.rs"
+
+[[bin]]
+name = "pop3-portal-client"
+path = "src/bin/pop3-portal-client.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+ipnet = "2"
+rcgen = "0.12"
+rustls = "0.22"
+rustls-pemfile = "2"
+rustls-native-certs = "0.7"
+tokio = { version = "1", features = ["full"] }
+tokio-rustls = "0.25"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+thiserror = "1"
+bytes = "1"
+
+[dev-dependencies]
+tempfile = "3"

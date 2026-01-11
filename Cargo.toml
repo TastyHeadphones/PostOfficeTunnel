@@ -1,0 +1,3 @@
+[workspace]
+members = ["pop3-portal"]
+resolver = "2"

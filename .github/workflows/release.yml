@@ -1,0 +1,52 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            archive: tar.gz
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            archive: tar.gz
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            archive: zip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Build
+        run: cargo build --release -p pop3-portal --target ${{ matrix.target }}
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          if [[ "${{ matrix.os }}" == "windows-latest" ]]; then
+            BIN_EXT=".exe"
+          else
+            BIN_EXT=""
+          fi
+          cp target/${{ matrix.target }}/release/pop3-portal-server${BIN_EXT} dist/
+          cp target/${{ matrix.target }}/release/pop3-portal-client${BIN_EXT} dist/
+          if [[ "${{ matrix.archive }}" == "zip" ]]; then
+            (cd dist && 7z a ../pop3-portal-${{ matrix.target }}.zip .)
+          else
+            tar -czf pop3-portal-${{ matrix.target }}.tar.gz -C dist .
+          fi
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            pop3-portal-${{ matrix.target }}.${{ matrix.archive }}
